@@ -25,8 +25,8 @@ def load_env(env_path=None):
             logger.error(f"Error loading .env file: {e}")
     return config
 
-# Load configuration
-_conf = load_env()
+# Load configuration (.env file + OS environment variables, OS env takes precedence)
+_conf = {**load_env(), **os.environ}
 
 # Export variables with defaults
 MONGO_HOST = _conf.get("MONGO_HOST", "localhost")
@@ -36,7 +36,7 @@ MONGO_PASS = _conf.get("MONGO_PASS", "")
 DB_NAME = _conf.get("DB_NAME", "yuedongData")
 
 # Construct URI
-if "MONGO_URI" in _conf:
+if _conf.get("MONGO_URI"):
     MONGO_URI = _conf["MONGO_URI"]
 else:
     if MONGO_USER and MONGO_PASS:

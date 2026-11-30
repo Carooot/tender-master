@@ -1,0 +1,44 @@
+# Git 与编辑器
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# 环境变量与本地节点状态（避免敏感配置打入镜像）
+.env
+.env.*
+!.env.example
+nodes.json
+*.pem
+*.key
+jwt-secret.txt
+
+# 本地运行态目录、标讯附件与断网暂存
+runtime/
+files/
+spool/
+logs/
+*.log
+.control/
+.local/
+.wdm/
+
+# Python 虚拟环境与字节码缓存
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# 前端依赖与本地旧构建产物（由多阶段构建重新生成）
+node_modules/
+console/web/node_modules/
+console/web/dist/
+
+# 大体积静态样本与说明配图（运行期不需要）
+喂给模型的内容/
+docs/images/

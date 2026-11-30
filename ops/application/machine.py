@@ -35,7 +35,17 @@ def browser_process_count():
 
 def _memory():
     if os.name != "nt":
-        return {"total": 0, "used": 0, "available": 0, "percent": 0}
+        try:
+            import psutil
+            vm = psutil.virtual_memory()
+            return {
+                "total": int(vm.total),
+                "used": int(vm.total - vm.available),
+                "available": int(vm.available),
+                "percent": int(round(vm.percent)),
+            }
+        except Exception:
+            return {"total": 0, "used": 0, "available": 0, "percent": 0}
     import ctypes
 
     class MemoryStatus(ctypes.Structure):
@@ -66,7 +76,16 @@ def _memory():
 
 def _count_marked():
     if os.name != "nt":
-        return 0
+        try:
+            import psutil
+            count = 0
+            for proc in psutil.process_iter(["cmdline"]):
+                cmdline = " ".join(proc.info.get("cmdline") or [])
+                if "six-chrome-" in cmdline:
+                    count += 1
+            return count
+        except Exception:
+            return 0
     script = (
         "(Get-CimInstance Win32_Process | "
         "Where-Object { $_.CommandLine -and $_.CommandLine -like '*six-chrome-*' }).Count"

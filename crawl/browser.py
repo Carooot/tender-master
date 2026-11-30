@@ -140,9 +140,15 @@ def _matching_driver(version):
 
 def _matching_driver_locked(version):
     major = version.split(".")[0]
+    candidates = []
+    env_driver = os.environ.get("CHROMEDRIVER_PATH")
+    if env_driver and os.path.isfile(env_driver):
+        candidates.append(Path(env_driver))
+    sys_driver = shutil.which("chromedriver")
+    if sys_driver and os.path.isfile(sys_driver):
+        candidates.append(Path(sys_driver))
     roots = [Path.home() / ".wdm", Path.cwd() / ".wdm"]
     name = "chromedriver.exe" if os.name == "nt" else "chromedriver"
-    candidates = []
     for root in roots:
         if root.exists():
             candidates.extend(sorted(root.rglob(name), key=lambda item: item.stat().st_mtime, reverse=True))

@@ -312,6 +312,11 @@ data-foundation/
 ├── tests/                    # 【单元测试】正则提取规则、标题指纹与查询边界单元测试
 ├── config.py                 # 全局环境变量与默认配置加载器
 ├── manage.py                 # 统一命令行管理入口
+├── pyproject.toml            # uv / PEP 621 现代 Python 依赖声明
+├── uv.lock                   # uv 跨平台依赖锁文件
+├── Dockerfile                # 多阶段构建镜像（前端编译 + uv + 无头 Chromium）
+├── docker-compose.yml        # 一键容器化编排（MongoDB + 管理台 + 开放 API + 可选集群节点）
+├── deploy.sh / deploy.ps1    # Linux/macOS 与 Windows 一键构建启动脚本
 └── .env.example              # 环境变量配置模板（已彻底脱敏）
 ```
 
@@ -319,43 +324,69 @@ data-foundation/
 
 ## 🚀 快速开始
 
-### 1. 环境准备
+### 方式一：Docker Compose 一键部署（推荐快速体验 / 服务器部署）
 
-* **运行环境**：Python `3.10+`、Google Chrome 浏览器（及匹配版本的 ChromeDriver）、MongoDB `5.0+`、Node.js `18+`（仅前端开发构建时需要）
+无需在宿主机手动配置 Python、Node.js、MongoDB 和 Chrome 驱动，确保已安装 **Docker & Docker Compose** 后直接一键拉起：
 
 ```bash
-# 1. 安装 Python 依赖
-pip install -r requirements.txt
+# Linux / macOS 一键启动（自动初始化 .env 并构建启动）
+bash deploy.sh
+
+# Windows PowerShell 一键启动
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1
+
+# 或者直接使用原生命令启动
+cp .env.example .env
+docker compose up -d --build
+```
+
+启动完成后直接访问：
+* 🖥️ **可视化管理控制台**：`http://127.0.0.1:8788/`（内置管理接口与 Swagger `/docs`）
+* 🔌 **独立开放查询 API**：`http://127.0.0.1:8787/docs`
+* 🤖 **可选开启后台定时调度与采集 Worker**：`docker compose --profile cluster up -d`
+
+### 方式二：本地开发启动（推荐使用 `uv` 管理依赖）
+
+* **运行环境**：Python `3.10+`、[uv](https://docs.astral.sh/uv/)（或传统 `pip`）、Google Chrome 浏览器、MongoDB `5.0+`、Node.js `18+`（仅修改前端源码时需要）
+
+```bash
+# 1. 使用 uv 一键创建虚拟环境并按锁文件安装依赖（推荐）
+uv sync
+
+# （备选）若未使用 uv，仍可兼容传统 pip 安装
+# pip install -r requirements.txt
 
 # 2. 复制环境变量模板并按需修改本地配置
 cp .env.example .env
 ```
 
-### 2. 常用命令（新版 `manage.py` 入口）
+### 常用命令（`manage.py` 入口）
+
+> 若使用 `uv`，在命令前加 `uv run` 即可自动在虚拟环境中执行（无需手动激活 `.venv`）：
 
 ```bash
 # 自检当前节点、数据库连通性及浏览器配置
-python manage.py check
+uv run python manage.py check
 
 # 单机测试运行指定源头（支持 --channel、--lookback、--pages、--headless 0/1）
-python manage.py run sgcc_ecp --pages 1
+uv run python manage.py run sgcc_ecp --pages 1
 
 # 查看库存统计、任务队列与节点状态
-python manage.py status
+uv run python manage.py status
 
 # 启动开放查询 API 服务（默认监听 http://127.0.0.1:8787，Swagger 位于 /docs）
-python manage.py api
+uv run python manage.py api
 
 # 启动可视化管理台（默认监听 http://127.0.0.1:8788）
-python manage.py console
+uv run python manage.py console
 ```
 
-### 3. 运行单元测试（离线验证正则与架构，无需联网爬取）
+### 运行单元测试（离线验证正则与架构，无需联网爬取）
 
-推荐直接通过内置的 28 项离线单元测试来学习本项目的正则提取规则、金额换算与标题清洗算法，无需对任何外部网站发起真实网络请求：
+推荐直接通过内置的离线单元测试来学习本项目的正则提取规则、金额换算与标题清洗算法，无需对任何外部网站发起真实网络请求：
 
 ```bash
-python -m unittest discover -s tests
+uv run python -m unittest discover -s tests
 ```
 
 ---

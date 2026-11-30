@@ -62,8 +62,19 @@ def kill_tree(pid):
 
 def pids_with_marker(marker):
     marker = marker if MARKER.fullmatch(marker or "") else ""
-    if not marker or os.name != "nt":
+    if not marker:
         return []
+    if os.name != "nt":
+        try:
+            import psutil
+            matched = []
+            for proc in psutil.process_iter(["pid", "cmdline"]):
+                cmdline = " ".join(proc.info.get("cmdline") or [])
+                if marker in cmdline:
+                    matched.append(int(proc.info["pid"]))
+            return matched
+        except Exception:
+            return []
     script = (
         "Get-CimInstance Win32_Process | "
         f"Where-Object {{ $_.CommandLine -and $_.CommandLine -like '*{marker}*' }} | "

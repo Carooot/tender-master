@@ -1,0 +1,27 @@
+[project]
+name = "tender-master"
+version = "0.1.0"
+description = "公开招投标公告解析与「六张网」数据底座 (Tender Master)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "ddddocr>=1.5",
+    "fastapi>=0.110",
+    "psutil>=7,<8",
+    "pymongo>=4.6",
+    "pywin32>=306; sys_platform == 'win32'",
+    "requests>=2.31",
+    "schedule>=1.2",
+    "selenium>=4.18",
+    "setuptools>=69",
+    "textual>=8,<9",
+    "tzdata>=2024.1",
+    "undetected-chromedriver>=3.5.5",
+    "uvicorn>=0.29",
+    "webdriver-manager>=4.0",
+]
+
+[tool.uv]
+package = false

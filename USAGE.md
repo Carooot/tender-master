@@ -6,27 +6,70 @@
 
 ## 一、 环境准备与安装
 
-### 1. 基础软件要求
-在运行本系统前，请确保您的机器（Windows / Linux / macOS，推荐 Windows 10/11 或 Windows Server）已安装以下基础环境：
-* **Python**：`3.10` 及以上版本（推荐 `3.10 ~ 3.12`）
-* **Google Chrome 浏览器**：安装最新版正式版 Chrome 浏览器（系统采集依赖真实浏览器渲染）
-* **MongoDB 数据库**：`5.0` 及以上版本（本地默认端口 `27017`；注：即使临时没装或没启动 MongoDB，系统也能通过本地 `spool/` 暂存目录降级运行采集）
-* **Node.js**（可选）：`18+`（**仅在您需要修改前端 Vue 代码并重新编译时需要**；仓库已内置打包好的前端静态文件，直接启动即可访问网页后台）
+本项目同时支持 **Docker Compose 一键容器化部署**（零环境配置）与 **本地原生运行**（推荐使用 `uv` 管理 Python 环境）。
 
-### 2. 安装 Python 依赖
-打开终端（PowerShell 或 CMD），进入项目根目录执行：
+### 方式 A：Docker Compose 一键启动（最省心）
+
+只需本机或服务器已安装 **Docker** 与 **Docker Compose**，镜像内已集成编译好的 Vue 3 前端、`uv` Python 环境、无头 Chromium 与对应版本 `chromedriver`，并自动编排 `MongoDB 7`：
 
 ```bash
+# Linux / macOS 一键启动
+bash deploy.sh
+
+# Windows PowerShell 一键启动
+powershell -ExecutionPolicy Bypass -File .\deploy.ps1
+
+# 或直接使用原生 Docker Compose 命令
+docker compose up -d --build
+```
+
+常用容器运维命令：
+```bash
+# 查看服务运行状态与健康检查
+docker compose ps
+
+# 查看管理台实时日志
+docker compose logs -f console
+
+# 额外启动后台定时调度（master）与自动采集节点（worker）
+docker compose --profile cluster up -d
+
+# 停止并移除容器（MongoDB 数据卷与本地 files/、runtime/、spool/ 均保留）
+docker compose down
+```
+
+> 💡 **国内网络加速构建提示**：若构建镜像时拉取 PyPI 或 npm 较慢，可传入镜像源参数：
+> ```bash
+> docker compose build \
+>   --build-arg UV_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple \
+>   --build-arg NPM_REGISTRY=https://registry.npmmirror.com
+> ```
+
+---
+
+### 方式 B：本地环境准备与安装（推荐使用 `uv`）
+
+#### 1. 基础软件要求
+在本地直接运行本系统前，请确保您的机器（Windows / Linux / macOS）已安装以下基础环境：
+* **Python**：`3.10` ~ `3.13`（推荐通过 [uv](https://docs.astral.sh/uv/) 自动管理虚拟环境与解释器）
+* **Google Chrome 浏览器**：安装最新版正式版 Chrome 浏览器（系统采集依赖真实浏览器渲染）
+* **MongoDB 数据库**：`5.0` 及以上版本（本地默认端口 `27017`；注：即使临时没装或没启动 MongoDB，系统也能通过本地 `spool/` 暂存目录降级运行采集）
+* **Node.js**（可选）：`18+`（仅在您需要修改前端 `console/web` 源码并重新执行 `npm run build` 时需要）
+
+#### 2. 安装 Python 依赖（`uv` 推荐 / 兼容 `pip`）
+打开终端（PowerShell 或 Bash），进入项目根目录执行：
+
+```bash
+# 推荐：使用 uv 根据 pyproject.toml 与 uv.lock 极速同步依赖（自动创建 .venv）
+uv sync
+
+# 兼容方式：若使用传统 pip
 pip install -r requirements.txt
 ```
 
-> 💡 **可选依赖提示**：
-> 如果您需要运行**中国石油（`cnpc_bid` / `wj_cnpc_china.py`）**等包含本地图形验证码 OCR 识别的脚本，请额外安装 `ddddocr`：
-> ```bash
-> pip install ddddocr
-> ```
+> 💡 使用 `uv sync` 安装后，下文所有 `python ...` 命令均可直接写成 `uv run python ...`（例如 `uv run python manage.py console`），无需手动激活虚拟环境。
 
-### 3. 配置环境变量（`.env`）
+#### 3. 配置环境变量（`.env`）
 复制根目录下的环境变量模板文件 `.env.example` 为 `.env`：
 
 ```bash
