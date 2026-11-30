@@ -52,7 +52,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 ARG UV_INDEX_URL=""
-COPY pyproject.toml uv.lock README.md LICENSE ./
+COPY pyproject.toml uv.lock ./
 RUN if [ -n "$UV_INDEX_URL" ]; then \
         UV_INDEX_URL="$UV_INDEX_URL" uv sync --frozen --no-dev; \
     else \

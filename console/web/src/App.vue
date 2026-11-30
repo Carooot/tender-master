@@ -21,6 +21,7 @@
         <el-menu-item index="/api-catalog"><el-icon><Link /></el-icon><span>开放接口</span></el-menu-item>
         <el-menu-item index="/storage"><el-icon><Coin /></el-icon><span>数据存储</span></el-menu-item>
         <el-menu-item index="/nodes"><el-icon><Cpu /></el-icon><span>集群节点</span></el-menu-item>
+        <el-menu-item index="/about"><el-icon><User /></el-icon><span>开源与作者</span></el-menu-item>
       </el-menu>
       <div class="aside-footer">
         <span class="status-dot is-running"></span>
@@ -38,6 +39,16 @@
             <span class="status-dot is-running"></span>
             实时同步 (8s)
           </span>
+          <el-button
+            size="small"
+            plain
+            tag="a"
+            href="https://github.com/Lappercn/tender-master"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub 仓库 ↗
+          </el-button>
           <el-button type="primary" plain size="small" tag="a" href="/docs" target="_blank">
             Swagger 接口文档 ↗
           </el-button>
@@ -55,7 +66,7 @@
 </template>
 
 <script setup>
-import { Coin, Cpu, Document, Link, Monitor, Odometer } from "@element-plus/icons-vue"
+import { Coin, Cpu, Document, Link, Monitor, Odometer, User } from "@element-plus/icons-vue"
 import { computed } from "vue"
 import { useRoute } from "vue-router"
 
@@ -66,6 +77,7 @@ const SUBTITLES = {
   "/api-catalog": "按「六张网」领域边界提供标准化 RESTful 接口，直连 CRM 与办公平台",
   "/storage": "MongoDB 分库分表监控、断网本地 Spool 暂存与历史采集运行记录",
   "/nodes": "1 主多从分布式节点拓扑、熔断保护器状态与集群栏目任务队列",
+  "/about": "项目开源初衷、「六张网」与「无界」理念、作者 GitHub 与业务技术交流",
 }
 
 const route = useRoute()

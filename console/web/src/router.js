@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router"
+import AboutPage from "./domains/about/AboutPage.vue"
 import CollectPage from "./domains/collect/CollectPage.vue"
 import ExposurePage from "./domains/exposure/ExposurePage.vue"
 import NodesPage from "./domains/nodes/NodesPage.vue"
@@ -16,5 +17,6 @@ export const router = createRouter({
     { path: "/api-catalog", component: ExposurePage, meta: { title: "开放接口" } },
     { path: "/storage", component: StoragePage, meta: { title: "数据库" } },
     { path: "/nodes", component: NodesPage, meta: { title: "节点" } },
+    { path: "/about", component: AboutPage, meta: { title: "开源与作者" } },
   ],
 })
