@@ -11,7 +11,7 @@
 
 | 维度 | 说明与直达入口 |
 | :--- | :--- |
-| 📬 **博主联系 & 大实话* |比较贫穷。大家对招投标采集、CRM/飞书/钉钉推送改造、或 AI 开发有任何想法随时交流，**有项目随时甩过来**！<br>👉**联系邮箱**：[`shibaizhelianmeng@gmail.com`](mailto:shibaizhelianmeng@gmail.com) |
+| 📬 **博主联系 & 大实话** | 比较贫穷。大家对招投标采集、CRM/飞书/钉钉推送改造、或 AI 开发有任何想法随时交流，**有项目随时甩过来**！<br>👉 **联系邮箱**：[`shibaizhelianmeng@gmail.com`](mailto:shibaizhelianmeng@gmail.com)<br>💬 **作者微信（扫码加好友，备注“招投标 / GitHub”）**：<br><img src="./docs/images/wechat_qr.jpg" alt="作者微信二维码 (lapper)" width="150" /> |
 | 🏆 **特别赞助鸣谢** | **[ys666.site（AI 大模型聚合中转站）](https://ys666.site)**<br>特别感谢站长慧眼识珠赞助本项目！在用 AI 二开或做标讯分析时，推荐大家使用该站稳定高性价比的模型 API。 |
 | 🤖 **AI 二开指南（必读）** | **[《💌 给用户与 AI 助手的一封信》（`AI_GUIDE.md`）](./AI_GUIDE.md)**<br>本项目已打好底层采集与聚合框架，想按自己公司业务做定制，**直接把 `AI_GUIDE.md` 丢给你的 AI 助手**即可。 |
 | 📖 **完整使用手册** | **[《📖 系统部署与操作说明》（`USAGE.md`）](./USAGE.md)**<br>包含 `.env` 环境配置、可视化后台 6 大模块说明、命令行速查与公服平台独立爬虫启动方式。 |
@@ -403,9 +403,12 @@ uv run python -m unittest discover -s tests
 * 🌐 **[LINUX DO 社区 (linux.do)](https://linux.do)**：真诚、友善、团结、专业的技术与开源爱好者社区，感谢社区纯粹的分享氛围与佬友们的交流启发。
 
 ### 联系作者
-如果您在学习本项目的技术实现时有任何心得交流，或者相关平台权利人有任何合规反馈与移除需求，欢迎随时通过以下个人邮箱或 GitHub 主页与我联系：
+如果您在学习本项目的技术实现时有任何心得交流、定制合作需求，或者相关平台权利人有任何合规反馈与移除需求，欢迎随时通过微信、邮箱或 GitHub 主页与我联系：
 
 * 🐙 **GitHub 主页**：[https://github.com/Lappercn](https://github.com/Lappercn) （如果你觉得有用，别忘了点个 **Star ⭐** 和 **Follow**！）
 * 📫 **作者邮箱**：[`shibaizhelianmeng@gmail.com`](mailto:shibaizhelianmeng@gmail.com)
+* 💬 **微信扫码交流（`lapper`）**：欢迎备注 **“招投标 / GitHub”** 添加好友交流沟通！
+
+<img src="./docs/images/wechat_qr.jpg" alt="作者微信二维码 (lapper)" width="200" />
 
 > **最后寄语**：技术是一面镜子，愿这份曾在没有强盛 AI 的年代里用心写下的代码，能给正在学习路上摸索的你带来一点点启发。请大家务必善待目标服务器、恪守法律红线，祝各位老板与开发者朋友前程似锦！

@@ -20,6 +20,17 @@
           </div>
         </div>
         <div class="hero-actions">
+          <el-popover placement="left" :width="220" trigger="hover">
+            <template #reference>
+              <el-button size="default" class="wechat-btn">
+                💬 微信扫码联系作者 (lapper)
+              </el-button>
+            </template>
+            <div class="qr-pop">
+              <img :src="wechatQr" alt="作者微信二维码" class="qr-pop-img" />
+              <p>微信扫一扫添加 <strong>lapper</strong><br />欢迎备注“招投标 / GitHub”</p>
+            </div>
+          </el-popover>
           <el-button
             type="primary"
             size="default"
@@ -99,9 +110,25 @@
               <el-tag size="small" effect="plain">欢迎 Star & Follow</el-tag>
             </div>
           </template>
+          <div class="wechat-card">
+            <el-image
+              :src="wechatQr"
+              :preview-src-list="[wechatQr]"
+              preview-teleported
+              fit="contain"
+              class="wechat-qr-img"
+            />
+            <div class="wechat-info">
+              <div class="wechat-badge">💬 微信扫码加好友</div>
+              <h4>微信昵称：lapper</h4>
+              <p>对招投标采集、CRM/飞书/钉钉推送改造或 AI 开发有任何想法，欢迎直接扫码添加微信交流，有项目随时甩过来！</p>
+              <span class="wechat-hint">提示：点击左侧二维码可放大查看，添加时可备注“招投标 / GitHub”</span>
+            </div>
+          </div>
+
           <el-descriptions :column="1" border>
             <el-descriptions-item label="作者 ID">
-              <strong>Lappercn</strong>
+              <strong>Lappercn（微信：lapper）</strong>
             </el-descriptions-item>
             <el-descriptions-item label="GitHub 主页">
               <div class="contact-cell">
@@ -155,6 +182,7 @@
 </template>
 
 <script setup>
+import wechatQr from "../../assets/wechat_qr.jpg"
 import { tell } from "../../shared/feedback.js"
 
 const GITHUB_PROFILE = "https://github.com/Lappercn"
@@ -359,6 +387,92 @@ async function copyText(value, label) {
 .mail-btn:hover {
   background: rgba(16, 185, 129, 0.28) !important;
   color: #ecfdf5 !important;
+}
+
+.wechat-btn {
+  background: linear-gradient(90deg, #059669 0%, #10b981 100%) !important;
+  border-color: #10b981 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+
+.wechat-btn:hover {
+  filter: brightness(1.06);
+}
+
+.qr-pop {
+  text-align: center;
+  padding: 4px 2px;
+}
+
+.qr-pop-img {
+  width: 184px;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+  margin: 0 auto 8px;
+  border: 1px solid #e2e8f0;
+}
+
+.qr-pop p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #334155;
+}
+
+.wechat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ecfdf5 0%, #f8fafc 100%);
+  border: 1px solid #a7f3d0;
+}
+
+.wechat-qr-img {
+  width: 128px;
+  height: 128px;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 4px;
+  border: 1px solid #d1fae5;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  flex-shrink: 0;
+  cursor: zoom-in;
+}
+
+.wechat-info h4 {
+  margin: 6px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #064e3b;
+}
+
+.wechat-info p {
+  margin: 0 0 6px;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: #334155;
+}
+
+.wechat-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: #10b981;
+  color: #ffffff;
+}
+
+.wechat-hint {
+  display: block;
+  font-size: 11.5px;
+  color: #059669;
+  font-weight: 500;
 }
 
 .idea-card .idea-tag {
