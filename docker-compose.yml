@@ -8,6 +8,7 @@ x-tender-env: &tender-env
   CHROME_PATH: /usr/bin/chromium
   CHROMEDRIVER_PATH: /usr/bin/chromedriver
   NODE_ID: ${NODE_ID:-local-1}
+  NODE_FILE: /app/runtime/nodes.json
   TZ: Asia/Shanghai
 
 services:
@@ -41,7 +42,7 @@ services:
     environment:
       <<: *tender-env
     ports:
-      - "${CONSOLE_PORT:-8788}:8788"
+      - "127.0.0.1:${CONSOLE_PORT:-8788}:8788"
     volumes:
       - ./files:/app/files
       - ./runtime:/app/runtime
@@ -69,9 +70,10 @@ services:
     environment:
       <<: *tender-env
     ports:
-      - "${API_PORT:-8787}:8787"
+      - "127.0.0.1:${API_PORT:-8787}:8787"
     volumes:
       - ./files:/app/files:ro
+      - ./runtime:/app/runtime:ro
       - ./spool:/app/spool
     command: ["python", "manage.py", "api"]
     healthcheck:
